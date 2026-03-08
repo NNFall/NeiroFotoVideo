@@ -5,54 +5,122 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Пользовательское соглашение — &lt;PROJECT_NAME&gt;</title>
     <style>
-      :root { color-scheme: light; }
-      body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; margin: 0; background: #f7f7f7; }
-      header { background: #111; color: #fff; padding: 24px 20px; }
-      header h1 { margin: 0 0 6px; font-size: 24px; }
-      header p { margin: 0; opacity: 0.9; }
-      main { max-width: 920px; margin: 24px auto; padding: 0 16px 48px; }
-      .card { background: #fff; border: 1px solid #e6e6e6; border-radius: 8px; padding: 20px 22px; }
-      .muted { color: #666; }
-      .toc { display: flex; flex-wrap: wrap; gap: 10px; }
-      .toc a { text-decoration: none; color: #1a73e8; }
-      h2 { margin-top: 32px; }
-      h3 { margin-top: 24px; }
+      :root {
+        color-scheme: light;
+        --bg: #0b0f1a;
+        --bg-2: #111a2e;
+        --card: #0f1628;
+        --card-2: #101b33;
+        --text: #e7eefc;
+        --muted: #9fb3d7;
+        --accent: #7aa2ff;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+        line-height: 1.7;
+        margin: 0;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 20% -10%, #243356 0%, transparent 70%),
+          radial-gradient(1200px 600px at 120% 10%, #1b3d45 0%, transparent 60%),
+          var(--bg);
+      }
+      header {
+        padding: 28px 22px 12px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      header h1 { margin: 12px 0 4px; font-size: 32px; }
+      header p { margin: 0; color: var(--muted); }
+      .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        background: #1c2a4a;
+        color: #e7eefc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      main { max-width: 1100px; margin: 10px auto 48px; padding: 0 16px 48px; }
+      .grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
+      .card {
+        background: linear-gradient(180deg, rgba(16, 27, 51, 0.9), rgba(13, 22, 40, 0.9));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      }
+      .muted { color: var(--muted); }
+      .toc { display: flex; flex-direction: column; gap: 8px; }
+      .toc a { text-decoration: none; color: var(--text); }
+      .toc a:hover { color: var(--accent); }
+      h2 { margin: 0 0 12px; }
+      h3 { margin: 24px 0 10px; }
       ul { padding-left: 20px; }
-      code { background: #f1f1f1; padding: 2px 4px; border-radius: 4px; }
-      footer { margin-top: 40px; font-size: 12px; color: #888; }
-      .section { margin-top: 24px; }
+      code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; color: #cfe0ff; }
+      footer { margin-top: 40px; font-size: 12px; color: var(--muted); }
+      .section { margin-top: 16px; }
+      .notice {
+        background: linear-gradient(180deg, rgba(20, 37, 70, 0.9), rgba(14, 26, 50, 0.9));
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        color: #d9e6ff;
+      }
+      @media (max-width: 980px) {
+        .grid { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
     <header>
+      <div class="pill">Публичная оферта · Telegram-бот</div>
+      <div class="actions">
+        <button class="btn" onclick="window.print()">Печать / PDF</button>
+        <button class="btn" onclick="navigator.clipboard && navigator.clipboard.writeText(document.body.innerText)">Скопировать текст</button>
+      </div>
       <h1>Пользовательское соглашение</h1>
       <p>&lt;PROJECT_NAME&gt;</p>
     </header>
     <main>
-      <div class="card">
-        <p>Используя Чат‑бот, вы подтверждаете, что прочитали и принимаете условия настоящего Соглашения.</p>
-        <p class="muted">Дата публикации: &lt;PUBLISH_DATE&gt;</p>
-      </div>
-
-      <div class="section card">
-        <h2>Оглавление</h2>
-        <div class="toc">
-          <a href="#s0">0. Преамбула и акцепт оферты</a>
-          <a href="#s1">1. Термины и определения</a>
-          <a href="#s2">2. Предмет соглашения</a>
-          <a href="#s3">3. Функционал сервиса</a>
-          <a href="#s4">4. Подписка, токены и оплата</a>
-          <a href="#s5">5. Рекуррентные платежи и отмена</a>
-          <a href="#s6">6. Платёжный провайдер</a>
-          <a href="#s7">7. Сторонние технологии и отсутствие гарантий</a>
-          <a href="#s8">8. Ограничение ответственности за результаты</a>
-          <a href="#s9">9. Правила использования</a>
-          <a href="#s10">10. Персональные данные</a>
-          <a href="#s11">11. Возвраты</a>
-          <a href="#s12">12. Ограничение ответственности</a>
-          <a href="#s13">13. Изменение соглашения</a>
-          <a href="#s14">14. Заключительные положения</a>
-          <a href="#s15">15. Реквизиты Исполнителя</a>
+      <div class="grid">
+        <div class="card">
+          <h2>Оглавление</h2>
+          <div class="toc">
+            <a href="#s0">0. Преамбула и акцепт оферты</a>
+            <a href="#s1">1. Термины и определения</a>
+            <a href="#s2">2. Предмет соглашения</a>
+            <a href="#s3">3. Функционал сервиса</a>
+            <a href="#s4">4. Подписка, токены и оплата</a>
+            <a href="#s5">5. Рекуррентные платежи и отмена</a>
+            <a href="#s6">6. Платёжный провайдер</a>
+            <a href="#s7">7. Сторонние технологии и отсутствие гарантий</a>
+            <a href="#s8">8. Ограничение ответственности за результаты</a>
+            <a href="#s9">9. Правила использования</a>
+            <a href="#s10">10. Персональные данные</a>
+            <a href="#s11">11. Возвраты</a>
+            <a href="#s12">12. Ограничение ответственности</a>
+            <a href="#s13">13. Изменение соглашения</a>
+            <a href="#s14">14. Заключительные положения</a>
+            <a href="#s15">15. Реквизиты Исполнителя</a>
+          </div>
+        </div>
+        <div class="card">
+          <p>Используя Чат‑бот, вы подтверждаете, что прочитали и принимаете условия настоящего Соглашения.</p>
+          <p class="muted">Дата публикации: &lt;PUBLISH_DATE&gt;</p>
         </div>
       </div>
 
@@ -61,6 +129,7 @@
         <p>Настоящее Пользовательское соглашение (далее — Соглашение) является публичной офертой по ст. 437 ГК РФ и адресовано лицам, использующим Чат‑бот в Telegram.</p>
         <p>Акцептом оферты считается начало использования Чат‑бота, включая нажатие команды <code>/start</code> и/или использование любого функционала (в том числе оформление Подписки).</p>
         <p>Если вы не согласны с условиями Соглашения — прекратите использование Чат‑бота.</p>
+        <div class="notice">Если вы не согласны с условиями Соглашения — прекратите использование Чат‑бота.</div>
       </div>
 
       <div class="section card" id="s1">
